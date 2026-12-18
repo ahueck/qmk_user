@@ -38,7 +38,8 @@
 #endif
 #define RGBLIGHT_LED_COUNT 104
 
-// bk_pointing_device references this Argos value in its standalone build path.
+// bk_pointing_device references this Argos enum value in its standalone
+// build path (argos module not enabled for this keymap).
 #define pointing_device_type_unknown 0
 
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR

@@ -8,6 +8,8 @@
 #define PERMISSIVE_HOLD
 #define SPECULATIVE_HOLD
 
+// Compact combo_t layout. Incompatible with the argos module (needs the
+// full combo_t with disabled/active), which none of our keymaps enable.
 #define EXTRA_SHORT_COMBOS
 #define COMBO_ONLY_FROM_LAYER 0
 #define COMBO_TERM 40
