@@ -5,6 +5,10 @@
 
 #ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
 #    include "bk_pointing_device.h"
+// Internal module state (defined in bk_pointing_device.c). The module only
+// clears its DPI-change indicator on the next regular keypress, so switching
+// layers via auto-mouse can leave it stuck and suppress our layer color.
+extern int8_t changing_dpi_settings_for_mode;
 #endif
 
 extern keymap_config_t keymap_config;
@@ -105,46 +109,65 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 void rgb_matrix_update_pwm_buffers(void);
 #endif // RGB_MATRIX_ENABLE
 
+#ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
+static bool bkpd_user_ready = false;
+#endif
+
 void keyboard_post_init_user(void) {
 #ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
-  // Auto-switch to LAYER_POINTER when using the touchpad.
-  bkpd_set_auto_mouse_layer_enabled(true);
+    // The standalone pointing module only persists its config flags to EEPROM,
+    // so the per-mode config is not restored from EEPROM at boot. Always
+    // rebuild it from defaults and apply the normal-mode DPI.
+    bkpd_modes_init();
+    changing_dpi_settings_for_mode = -1;
+    bkpd_set_auto_precision_on_mouse_layer_enabled(false);
+    bkpd_set_auto_mouse_layer_enabled(true);
+    bkpd_mode_set_active(MODE_NORMAL);
+    bkpd_user_ready = true;
 #endif
 #ifdef RGB_MATRIX_ENABLE
-  rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+    rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
 #endif // RGB_MATRIX_ENABLE
 }
+
+#ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
+layer_state_t layer_state_set_user(layer_state_t state) {
+    if (bkpd_user_ready) {
+        // Auto-mouse switches layers without a key event, so the module never
+        // sees the keypress that would clear its DPI-change indicator. Reset
+        // it here so it cannot stick across layers or leak into the layer
+        // color.
+        changing_dpi_settings_for_mode = -1;
+    }
+    return state;
+}
+#endif
 
 #ifdef RGB_MATRIX_ENABLE
 // Change LED colors depending on the layer.
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
-#ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
-  // Leave the DPI indicator to the pointing device module while it is active.
-  if (bkpd_is_changing_dpi_settings()) {
+    const uint8_t layer = get_highest_layer(layer_state);
+    RGB           rgb   = (RGB){RGB_OFF};
+    switch (layer) {
+        case LAYER_SYMB:
+            rgb = (RGB){RGB_GREEN};
+            break;
+        case LAYER_SYMB_EXT:
+            rgb = (RGB){RGB_BLUE};
+            break;
+        case LAYER_ADJUST:
+            rgb = (RGB){RGB_RED};
+            break;
+        case LAYER_POINTER:
+            rgb = (RGB){RGB_GOLD};
+            break;
+        default:
+            break;
+    }
+    for (uint8_t i = led_min; i < led_max; ++i) {
+        rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
+    }
     return true;
-  }
-#endif
-  RGB rgb = (RGB){RGB_OFF};
-  switch (get_highest_layer(layer_state)) {
-    case LAYER_SYMB:
-      rgb = (RGB){RGB_GREEN};
-      break;
-    case LAYER_SYMB_EXT:
-      rgb = (RGB){RGB_BLUE};
-      break;
-    case LAYER_ADJUST:
-      rgb = (RGB){RGB_RED};
-      break;
-    case LAYER_POINTER:
-      rgb = (RGB){RGB_GOLD};
-      break;
-    default:
-      break;
-  }
-  for (uint8_t i = led_min; i < led_max; ++i) {
-    rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
-  }
-  return true;
 }
 #endif // RGB_MATRIX_ENABLE
 
