@@ -24,14 +24,6 @@ enum ahueck_layers {
 enum custom_keycodes {
     ASC_SAR = SAFE_RANGE,
     ASC_VERS,
-#ifndef UNICODEMAP_ENABLE
-    M_AE,
-    M_OE,
-    M_UE,
-    M_ESZ,
-    M_MU,
-    M_EUR,
-#endif
     NEW_SAFE_RANGE
 };
 
@@ -58,32 +50,18 @@ enum unicode_names {
 #endif
 
 // Layer-independent macros
-#define KC_BKSL KC_BSLASH
 #define KC_RSBS RSFT_T(KC_BSLS)
 #define KC_CTSP LCTL(KC_SPC)
 #define KC_CTQU RCTL_T(KC_QUOT)
 #define KC_VOLM KC_AUDIO_MUTE
 #define KC_CALC KC_CALCULATOR
-#define KC_CTME MT(MOD_LCTL | MOD_LGUI, KC_TILD)
-#define KC_CTSH MT(MOD_LCTL | MOD_LSFT, KC_PMNS)
-#define KC_CTAL MT(MOD_LCTL | MOD_LALT, KC_PPLS)
 #define OC_CTSH OSM(MOD_LCTL | MOD_LSFT)
 #define OC_CTAL OSM(MOD_LCTL | MOD_LALT)
-#define KC_UNDO LCTL(KC_Z)
-#define KC_REDO LCTL(KC_Y)
-#define KC_CPY LCTL(KC_C)
-#define KC_PST LCTL(KC_V)
-#define KC_CUT LCTL(KC_X)
 #define LSHPRCNT LSFT_T(KC_5)
 
 // Layer-dependent macros
 #define PT_Z LT(LAYER_POINTER, KC_Z)
 #define PT_SLSH LT(LAYER_POINTER, KC_SLSH)
-#define SYM_L MO(LAYER_SYMB)
-#define KC_SYSP LT(LAYER_SYMB, KC_SPC)
-#define KC_SYBS LT(LAYER_SYMB, KC_BSPC)
-#define KC_SYEEN LT(LAYER_NUM, KC_ENT)
-#define KC_SYEDE LT(LAYER_NUM, KC_DEL)
 #define BSPC_NAV LT(LAYER_NAV, KC_BSPC)
 #define DEL_NUM LT(LAYER_NUM, KC_DEL)
 #define RET_FUN LT(LAYER_FUN, KC_ENT)

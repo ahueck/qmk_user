@@ -40,26 +40,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       case ASC_VERS:
         SEND_STRING(QMK_BUILDDATE ":" QMK_VERSION);
         return false;
-#ifndef UNICODEMAP_ENABLE
-      case M_AE:
-        SEND_STRING(SS_RALT(SS_LSFT("'")) "a");
-        return false;
-      case M_OE:
-        SEND_STRING(SS_RALT(SS_RSFT("'")) "o");
-        return false;
-      case M_UE:
-        SEND_STRING(SS_RALT(SS_RSFT("'")) "u");
-        return false;
-      case M_ESZ:
-        SEND_STRING(SS_RALT("ss"));
-        return false;
-      case M_MU:
-        SEND_STRING(SS_RALT("/u"));
-        return false;
-      case M_EUR:
-        SEND_STRING(SS_RALT("c="));
-        return false;
-#endif
     }
   }
   return process_record_keymap(keycode, record);
