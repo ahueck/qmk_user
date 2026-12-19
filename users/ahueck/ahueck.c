@@ -23,6 +23,13 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  if (keycode == LSHPRCNT && record->tap.count) {
+    if (record->event.pressed) {
+      tap_code16(KC_PERC);
+    }
+    return false;
+  }
+
   if (record->event.pressed) {
     const uint8_t mods = get_mods();
 

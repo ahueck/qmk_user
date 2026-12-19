@@ -74,6 +74,7 @@ enum unicode_names {
 #define KC_CPY LCTL(KC_C)
 #define KC_PST LCTL(KC_V)
 #define KC_CUT LCTL(KC_X)
+#define LSHPRCNT LSFT_T(KC_5)
 
 // Layer-dependent macros
 #define PT_Z LT(LAYER_POINTER, KC_Z)
