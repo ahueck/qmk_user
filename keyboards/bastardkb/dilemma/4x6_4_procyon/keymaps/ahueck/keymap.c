@@ -103,15 +103,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #ifdef RGB_MATRIX_ENABLE
 // Forward-declare this helper function since it is defined in rgb_matrix.c.
 void rgb_matrix_update_pwm_buffers(void);
+#endif // RGB_MATRIX_ENABLE
 
 void keyboard_post_init_user(void) {
 #ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
   // Auto-switch to LAYER_POINTER when using the touchpad.
   bkpd_set_auto_mouse_layer_enabled(true);
 #endif
+#ifdef RGB_MATRIX_ENABLE
   rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+#endif // RGB_MATRIX_ENABLE
 }
 
+#ifdef RGB_MATRIX_ENABLE
 // Change LED colors depending on the layer.
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 #ifdef COMMUNITY_MODULE_BK_POINTING_DEVICE_ENABLE
