@@ -28,7 +28,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
        KC_LSFT, PT_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M,    KC_COMM, KC_DOT,  PT_SLSH, KC_RSBS,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                         KC_LALT, KC_LCTL, KC_SYBS, KC_SYEDE,  KC_SYEEN, KC_SYSP, KC_RCTL, KC_RALT
+                         LEADER,  KC_LCTL, KC_SYBS, KC_SYEDE,  KC_SYEEN, KC_SYSP, KC_RCTL, KC_RALT
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
   ),
   [LAYER_SYMB] = LAYOUT(

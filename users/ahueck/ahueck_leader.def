@@ -1,0 +1,8 @@
+// Intentionally no #pragma once: super_leader/introspection.c includes
+// super_leader.def twice (once for key arrays, once for the table).
+#ifdef UNICODEMAP_ENABLE
+SEQ_KEY(ae, (KC_A, KC_E), UM_AE) // ä / Ä
+SEQ_KEY(oe, (KC_O, KC_E), UM_OE) // ö / Ö
+SEQ_KEY(ue, (KC_U, KC_E), UM_UE) // ü / Ü
+SEQ_KEY(ss, (KC_S, KC_S), UM_ESZ) // ß / ẞ
+#endif

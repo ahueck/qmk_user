@@ -1,6 +1,7 @@
 {
   "modules": [
     "bastardkb/bk_pointing_device",
-    "getreuer/select_word"
+    "getreuer/select_word",
+    "getreuer/super_leader"
   ]
 }
