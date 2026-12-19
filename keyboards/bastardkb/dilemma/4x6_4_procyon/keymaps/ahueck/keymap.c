@@ -127,6 +127,8 @@ void keyboard_post_init_user(void) {
 #endif
 #ifdef RGB_MATRIX_ENABLE
     rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+    // Keep the underlying solid color off so default red cannot leak through.
+    rgb_matrix_sethsv_noeeprom(0, 0, 0);
 #endif // RGB_MATRIX_ENABLE
 }
 
@@ -144,6 +146,11 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 #endif
 
 #ifdef RGB_MATRIX_ENABLE
+// Cap layer indicator brightness to avoid excessive current draw across all
+// 104 WS2812 LEDs (rgb_matrix_set_color bypasses RGB_MATRIX_MAXIMUM_BRIGHTNESS
+// and rgb_matrix_get_val, which is intentionally 0 from sethsv_noeeprom above).
+#    define LAYER_RGB_BRIGHTNESS 64
+
 // Change LED colors depending on the layer.
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     const uint8_t layer = get_highest_layer(layer_state);
@@ -164,6 +171,9 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         default:
             break;
     }
+    rgb.r = ((uint16_t)rgb.r * LAYER_RGB_BRIGHTNESS) / 255;
+    rgb.g = ((uint16_t)rgb.g * LAYER_RGB_BRIGHTNESS) / 255;
+    rgb.b = ((uint16_t)rgb.b * LAYER_RGB_BRIGHTNESS) / 255;
     for (uint8_t i = led_min; i < led_max; ++i) {
         rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
     }
