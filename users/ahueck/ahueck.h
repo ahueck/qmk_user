@@ -22,14 +22,38 @@ enum ahueck_layers {
 enum custom_keycodes {
     ASC_SAR = SAFE_RANGE,
     ASC_VERS,
+#ifndef UNICODEMAP_ENABLE
     M_AE,
     M_OE,
     M_UE,
     M_ESZ,
     M_MU,
     M_EUR,
+#endif
     NEW_SAFE_RANGE
 };
+
+#ifdef UNICODEMAP_ENABLE
+enum unicode_names {
+    U_AE_LO,
+    U_AE_HI,
+    U_OE_LO,
+    U_OE_HI,
+    U_UE_LO,
+    U_UE_HI,
+    U_ESZ_LO,
+    U_ESZ_HI,
+    U_MU,
+    U_EUR,
+};
+
+#    define UM_AE UP(U_AE_LO, U_AE_HI)
+#    define UM_OE UP(U_OE_LO, U_OE_HI)
+#    define UM_UE UP(U_UE_LO, U_UE_HI)
+#    define UM_ESZ UP(U_ESZ_LO, U_ESZ_HI)
+#    define UM_MU UM(U_MU)
+#    define UM_EUR UM(U_EUR)
+#endif
 
 // Layer-independent macros
 #define KC_BKSL KC_BSLASH
