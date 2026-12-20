@@ -20,16 +20,16 @@ extern keymap_config_t keymap_config;
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [LAYER_QWERTY] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-       KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,       KC_6,    KC_7,    KC_8,    KC_9,    KC_0,  CW_TOGG,
+       KC_GRV,  KC_1,    KC_2,   KC_3,    KC_4,     KC_5,       KC_6,    KC_7,    KC_8,    KC_9,    KC_0,     CW_TOGG,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,  DM_PLY1,
+       KC_ESC,  KC_Q,    KC_W,   KC_E,    KC_R,     KC_T,       KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,     DM_PLY1,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_TAB,  HOME_A,  HOME_S,  HOME_D,  HOME_F,  KC_GS,      KC_HS,   HOME_J,  HOME_K,  HOME_L,  HOME_SCLN, KC_CTQU,
+       KC_TAB,  HME_A,   HME_S,  HME_D,   HME_F,    KC_GS,      KC_HS,   HME_J,   HME_K,   HME_L,   HME_SCLN, KC_CTQU,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       KC_LSFT, PT_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,    KC_M,    KC_COMM, KC_DOT,  PT_SLSH, KC_RSBS,
+       KC_LSFT, PT_Z,    KC_X,   KC_C,    KC_V,     KC_B,       KC_N,    KC_M,    KC_COMM, KC_DOT,  PT_SLSH,  KC_RSBS,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                         LEADER,  KC_LCTL, BSPC_NAV, DEL_NUM,    RET_FUN, SPC_SYM, MO(LAYER_ADJUST), KC_RALT
-  //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
+                         LEADER, KC_LCTL, BSPC_NAV, DEL_NUM,    RET_FUN, SPC_SYM, MO(LAYER_ADJUST), KC_RALT
+  //                    ╰───────────────────────────────────╯ ╰────────────────────────────────────────────╯
   ),
   [LAYER_SYMB] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
@@ -39,20 +39,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
        KC_AT,   KC_MINS, KC_UNDS, KC_EQL,  KC_LCBR, KC_RCBR,    KC_BSPC, KC_LCTL, KC_LSFT, KC_LALT, KC_LGUI, _______,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       LSHPRCNT, KC_PLUS, KC_AMPR, KC_ASTR, KC_LBRC, KC_RBRC,   KC_SPC,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+       LSHPRCNT,KC_PLUS, KC_AMPR, KC_ASTR, KC_LBRC, KC_RBRC,    KC_SPC,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                          KC_CIRC, _______, _______, KC_DLR,     _______, _______, _______, _______
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
   ),
   [LAYER_NAV] = LAYOUT(
   // ╭──────────────────────────────────────────────────────╮ ╭──────────────────────────────────────────────────────╮
-       _______, _______, _______, _______, _______, _______,    _______, _______, _______, _______, _______, _______,
+       _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,      KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       _______, LCTL(KC_LGUI), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_T, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______,
+       _______, KC_CTGUI, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,   KC_T,    KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_F12,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       _______, LCTL(KC_LSFT), KC_LALT, KC_LSFT, KC_LCTL, XXXXXXX, KC_P, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______,
+       _______, KC_CTSH,  KC_LALT, KC_LSFT, KC_LCTL, XXXXXXX,   KC_P,    KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       _______, LCTL(KC_LALT), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_CTSP, ASC_SAR, SELWORD, SELWBAK, SELLINE, SELLUP,
+       _______, KC_CTAL,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,   KC_CTSP, ASC_SAR, SELWORD, SELWBAK, SELLINE, SELLUP,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
                          _______, _______, _______, _______,    _______, _______, _______, _______
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
@@ -91,9 +91,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
        XXXXXXX, DM_REC1, DM_RSTP, DM_REC2, DM_RSTP, QK_BOOT,    QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   // ├──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────┤
-       XXXXXXX, CM_ON,   CM_OFF,  CM_TOGG, ASC_VERS, XXXXXXX,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+       XXXXXXX, CM_ON,   CM_OFF,  CM_TOGG, ASC_VERS,XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   // ╰──────────────────────────────────────────────────────┤ ├──────────────────────────────────────────────────────╯
-                         DT_UP ,  DT_DOWN, DT_UP   , XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+                         DT_UP ,  DT_DOWN, DT_UP   ,XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
   //                    ╰───────────────────────────────────╯ ╰───────────────────────────────────╯
   ),
   [LAYER_STD] = LAYOUT(

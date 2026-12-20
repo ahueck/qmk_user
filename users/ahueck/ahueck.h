@@ -53,6 +53,9 @@ enum unicode_names {
 #define KC_RSBS RSFT_T(KC_BSLS)
 #define KC_CTSP LCTL(KC_SPC)
 #define KC_CTQU RCTL_T(KC_QUOT)
+#define KC_CTGUI LCTL(KC_LGUI)
+#define KC_CTSH LCTL(KC_LSFT)
+#define KC_CTAL LCTL(KC_LALT)
 #define KC_VOLM KC_AUDIO_MUTE
 #define KC_CALC KC_CALCULATOR
 #define OC_CTSH OSM(MOD_LCTL | MOD_LSFT)
@@ -74,14 +77,14 @@ enum unicode_names {
 #define TO_STD TO(LAYER_STD)
 
 // Home row mods
-#define HOME_A LGUI_T(KC_A)
-#define HOME_S LALT_T(KC_S)
-#define HOME_D LSFT_T(KC_D)
-#define HOME_F LCTL_T(KC_F)
-#define HOME_J RCTL_T(KC_J)
-#define HOME_K RSFT_T(KC_K)
-#define HOME_L LALT_T(KC_L)
-#define HOME_SCLN RGUI_T(KC_SCLN)
+#define HME_A LGUI_T(KC_A)
+#define HME_S LALT_T(KC_S)
+#define HME_D LSFT_T(KC_D)
+#define HME_F LCTL_T(KC_F)
+#define HME_J RCTL_T(KC_J)
+#define HME_K RSFT_T(KC_K)
+#define HME_L LALT_T(KC_L)
+#define HME_SCLN RGUI_T(KC_SCLN)
 
 // Utility macros from support.h
 #define AH_SEND_KEY_OR_SHIFT_THEN(key, key_then)      \
